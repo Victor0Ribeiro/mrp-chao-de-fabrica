@@ -1,8 +1,38 @@
-# MRP Bancadas
+# MRP de chão de fábrica
 
-Esse é o sistema que eu fiz pra controlar a fábrica de bancadas, do pedido do cliente até a expedição.
-Roda no navegador do PC e no celular. A ideia é simples: ninguém mais precisa ficar perguntando "em que pé
-tá aquele pedido?". Tá tudo aqui.
+Sistema web que acompanha a produção do pedido do cliente até a expedição, no computador e no celular.
+
+![Painel da produção](docs/painel.webp)
+
+**Stack:** TypeScript · Node.js · Express · React · PostgreSQL (Supabase) · Vitest
+
+## Por que eu fiz
+
+Trabalho com PPCP e logística em uma indústria. Queria responder sem perguntar para ninguém: em que etapa está o
+pedido, o que falta comprar e onde está o material.
+
+## Destaques técnicos
+
+- **Aprovação de pedido em transação:** reserva o estoque e emite as ordens de produção juntas. Ou tudo é gravado,
+  ou nada.
+- **Permissão conferida no servidor** em toda chamada, com perfis por área.
+- **Login com bloqueio** por tentativas erradas; trocar o PIN ou a senha encerra as sessões abertas.
+- **Apontamento por QR Code**, que continua funcionando sem internet e envia depois sem duplicar.
+- **210 testes** de regras e de API, rodando em um Postgres embutido.
+
+| Ordem de produção | Estoque |
+|---|---|
+| ![Ordem de produção com etapas](docs/ordem.webp) | ![Saldo de estoque](docs/estoque.webp) |
+
+<img src="docs/celular.webp" alt="Tela inicial do operador no celular" width="260">
+
+Os prints usam dados de exemplo.
+
+## Uso de IA
+
+Desenvolvi com o Claude como apoio, e os commits registram essa coautoria.
+
+## Como funciona
 
 O fluxo:
 
@@ -32,8 +62,12 @@ Quando sobe, o terminal mostra também o endereço pra abrir **no celular** (mes
 
 Pra desenvolver com recarga automática: `npm run dev` e abre http://localhost:5173.
 
-> ⚠️ Atenção: o meu `.env` aponta pro banco de **produção**. Pra testar sem medo, sobe assim:
-> `env -u DATABASE_URL PGLITE_DIR=/uma/pasta/temporaria node server/index.ts`
+Para testar com dados de exemplo, sem configurar banco:
+
+```bash
+npm run db:seed   # sem DATABASE_URL, usa o Postgres embutido
+npm start         # entre com o crachá 9001 (PPCP) ou 1002 (produção) e o PIN 1234
+```
 
 | Comando | Pra quê |
 |---|---|
